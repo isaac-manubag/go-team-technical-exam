@@ -39,3 +39,15 @@
    ```
 
 The frontend will be served at `http://localhost:3000`
+
+## Test Users
+
+You can login with the following test users:
+
+- **Demo User One**
+  - Email: `demouser1@goteam.com`
+  - Password: `password123`
+
+- **Demo User Two**
+  - Email: `demouser2@goteam.com`
+  - Password: `password123`

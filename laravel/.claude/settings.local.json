@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./vendor/bin/sail artisan make:migration:*)",
+      "Bash(./vendor/bin/sail artisan make:model Task)",
+      "Bash(./vendor/bin/sail artisan make:controller TaskController --api)",
+      "Bash(./vendor/bin/sail artisan make:policy TaskPolicy --model=Task)",
+      "Bash(php artisan make:resource:*)",
+      "Bash(./vendor/bin/sail artisan make:seeder:*)",
+      "Read(//Users/isaacmanubag/Downloads/technical_exam/frontend/**)",
+      "Bash(npm install:*)",
+      "Bash(pnpm install:*)",
+      "Bash(pnpm add:*)",
+      "Bash(npx:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

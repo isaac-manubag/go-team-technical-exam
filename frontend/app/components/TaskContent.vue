@@ -43,13 +43,19 @@
           </p>
         </div>
 
-        <ul class="space-y-3">
-          <TaskItem
-            v-for="task in tasksStore.filteredTasks"
-            :key="task.id"
-            :task="task"
-          />
-        </ul>
+        <Draggable
+          v-model="draggableTasks"
+          tag="ul"
+          class="space-y-3"
+          item-key="id"
+          :disabled="tasksStore.isSearching"
+          @end="handleDragEnd"
+          handle=".drag-handle"
+        >
+          <template #item="{ element }">
+            <TaskItem :task="element" />
+          </template>
+        </Draggable>
       </div>
 
       <!-- Floating Form at Bottom - Only show when not searching -->
@@ -78,9 +84,31 @@ import LoadingSpinner from "./LoadingSpinner.vue";
 import TaskForm from "./TaskForm.vue";
 import TaskItem from "./TaskItem.vue";
 import EmptyState from "./EmptyState.vue";
+import Draggable from "vuedraggable";
+import type { Task } from "~/stores/tasks";
 
 const tasksStore = useTasksStore();
-const { fetchTasks } = useTasks();
+const { fetchTasks, reorderTasks } = useTasks();
+
+const draggableTasks = computed({
+  get: () => tasksStore.filteredTasks,
+  set: (value: Task[]) => {
+    tasksStore.reorderFilteredTasks(value);
+  },
+});
+
+const handleDragEnd = async () => {
+  // Update sort_order for all filtered tasks
+  const tasksToUpdate = draggableTasks.value.map((task, index) => ({
+    id: task.id,
+    sort_order: index,
+  }));
+
+  const result = await reorderTasks(tasksToUpdate);
+  if (result.success && result.data) {
+    tasksStore.setTasks(result.data);
+  }
+};
 
 onMounted(async () => {
   // Set today as the default selected date

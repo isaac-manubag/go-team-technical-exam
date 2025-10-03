@@ -31,4 +31,9 @@ interface TaskRepositoryInterface
      * Check if a task belongs to user
      */
     public function belongsToUser(Task $task, int $userId): bool;
+
+    /**
+     * Reorder tasks
+     */
+    public function reorder(int $userId, array $tasks): Collection;
 }

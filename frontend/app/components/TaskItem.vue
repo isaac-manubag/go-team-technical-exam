@@ -1,6 +1,6 @@
 <template>
   <li
-    class="flex items-center gap-3 p-4 bg-white rounded-2xl border border-gray-200 transition-all duration-200 hover:bg-gray-100"
+    class="drag-handle flex items-center gap-3 p-4 bg-white rounded-2xl border border-gray-200 transition-all duration-200 hover:bg-gray-100 cursor-move"
     :class="{
       'opacity-60 pointer-events-none animate-pulse': isToggling || isDeleting,
     }"
@@ -9,7 +9,7 @@
     <button
       @click="handleToggle"
       :disabled="isToggling"
-      class="mt-1 w-6 h-6 rounded-full border-2 border-gray-300 flex items-center justify-center hover:border-black transition-colors flex-shrink-0 disabled:cursor-not-allowed"
+      class="mt-1 w-6 h-6 rounded-full border-2 border-gray-300 flex items-center justify-center hover:border-black transition-colors flex-shrink-0 disabled:cursor-not-allowed cursor-pointer"
       :class="task.is_completed && 'bg-black border-black'"
     >
       <LoadingSpinner v-if="isToggling" size="xs" />
@@ -36,7 +36,7 @@
     <button
       @click="handleDelete"
       :disabled="isToggling || isDeleting"
-      class="text-gray-400 hover:text-red-500 transition-colors flex-shrink-0 disabled:cursor-not-allowed"
+      class="text-gray-400 hover:text-red-500 transition-colors flex-shrink-0 disabled:cursor-not-allowed cursor-pointer"
     >
       <LoadingSpinner v-if="isDeleting" size="sm" />
       <Trash2

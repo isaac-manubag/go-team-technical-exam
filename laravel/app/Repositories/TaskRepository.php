@@ -58,4 +58,18 @@ class TaskRepository implements TaskRepositoryInterface
     {
         return $task->user_id === $userId;
     }
+
+    /**
+     * Reorder tasks
+     */
+    public function reorder(int $userId, array $tasks): Collection
+    {
+        foreach ($tasks as $taskData) {
+            Task::where('id', $taskData['id'])
+                ->where('user_id', $userId)
+                ->update(['sort_order' => $taskData['sort_order']]);
+        }
+
+        return $this->findByUser($userId);
+    }
 }

@@ -21,18 +21,28 @@ export const useTasksStore = defineStore("tasks", {
 
   getters: {
     filteredTasks: (state): Task[] => {
+      let filtered: Task[] = [];
+
       // if you are actively searching then return all tasks
       if (state.isSearching) {
-        return state.tasks;
+        filtered = state.tasks;
       }
-
       // if there is no selected date, return all tasks
-      if (!state.selectedDate) {
-        return state.tasks;
+      else if (!state.selectedDate) {
+        filtered = state.tasks;
+      }
+      // else return only tasks for the selected date
+      else {
+        filtered = state.tasks.filter((task) => task.task_date === state.selectedDate);
       }
 
-      // else return only tasks for the selected date
-      return state.tasks.filter((task) => task.task_date === state.selectedDate);
+      // Sort by sort_order (null values go to the end)
+      return filtered.sort((a, b) => {
+        if (a.sort_order === null && b.sort_order === null) return 0;
+        if (a.sort_order === null) return 1;
+        if (b.sort_order === null) return -1;
+        return a.sort_order - b.sort_order;
+      });
     },
   },
 
@@ -81,6 +91,16 @@ export const useTasksStore = defineStore("tasks", {
       if (isSearching) {
         this.selectedDate = null;
       }
+    },
+
+    reorderFilteredTasks(reorderedTasks: Task[]) {
+      // Update the tasks array with the new order
+      reorderedTasks.forEach((task, index) => {
+        const taskIndex = this.tasks.findIndex((t) => t.id === task.id);
+        if (taskIndex !== -1) {
+          this.tasks[taskIndex] = { ...task, sort_order: index };
+        }
+      });
     },
   },
 });

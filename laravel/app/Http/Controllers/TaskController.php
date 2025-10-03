@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ReorderTasksRequest;
 use App\Http\Requests\StoreTaskRequest;
 use App\Http\Requests\UpdateTaskRequest;
 use App\Http\Resources\TaskCollection;
@@ -18,7 +19,7 @@ class TaskController extends Controller
 {
     use AuthorizesRequests;
 
-    public function __construct(private TaskRepositoryInterface $taskRepository)
+    public function __construct(private readonly TaskRepositoryInterface $taskRepository)
     {
     }
 
@@ -96,5 +97,23 @@ class TaskController extends Controller
         $this->taskRepository->delete($task);
 
         return response()->noContent();
+    }
+
+    /**
+     * Reorder tasks
+     * @throws AuthorizationException
+     */
+    public function reorder(ReorderTasksRequest $request): TaskCollection
+    {
+        $this->authorize('viewAny', Task::class);
+
+        $validated = $request->validated();
+
+        $tasks = $this->taskRepository->reorder(
+            $request->user()->id,
+            $validated['tasks']
+        );
+
+        return new TaskCollection($tasks);
     }
 }

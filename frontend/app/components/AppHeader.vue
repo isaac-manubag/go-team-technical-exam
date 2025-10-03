@@ -64,9 +64,11 @@ const handleLogout = async () => {
   tasksStore.setTasks([]); // Clear tasks on logout
 };
 
-// Close dropdown when clicking outside
+
 if (process.client) {
   onMounted(() => {
+    // Close dropdown when clicking outside
+    // i think this can be handled better using proper component libraries, for now this will do
     document.addEventListener("click", (e) => {
       if (!e.target.closest(".relative")) {
         isDropdownOpen.value = false;

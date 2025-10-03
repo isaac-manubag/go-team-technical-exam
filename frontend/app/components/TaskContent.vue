@@ -14,7 +14,6 @@
       v-else-if="tasksStore.filteredTasks.length === 0 && !tasksStore.isSearching"
     />
 
-    <!-- Empty Search Results -->
     <div
       v-else-if="tasksStore.filteredTasks.length === 0 && tasksStore.isSearching"
       class="flex items-center justify-center h-full p-8"
@@ -34,7 +33,7 @@
     <!-- Tasks View - List with Floating Form -->
     <div v-else class="flex-1 p-4 md:p-8 pb-32">
       <div class="w-full max-w-3xl mx-auto">
-        <!-- Search Results Header -->
+        <!-- search results header -->
         <div v-if="tasksStore.isSearching" class="mb-4">
           <p class="text-sm text-gray-600">
             Showing {{ tasksStore.filteredTasks.length }} result{{

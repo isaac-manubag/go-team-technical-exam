@@ -26,6 +26,14 @@
 
 **Note:** If the `sail` command doesn't work, use the full path `./vendor/bin/sail` instead.
 
+
+### Test Laravel
+
+1. Run the tests
+   ```bash
+   sail test
+   ```
+
 ### Frontend (Nuxt)
 
 1. Install dependencies:

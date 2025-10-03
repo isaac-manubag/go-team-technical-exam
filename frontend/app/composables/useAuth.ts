@@ -20,7 +20,6 @@ export const useAuth = () => {
 
       return { success: true };
     } catch (error: any) {
-      console.error("Login error:", error);
       return {
         success: false,
         error: error?.data?.message || "Login failed",
@@ -48,7 +47,6 @@ export const useAuth = () => {
 
       return { success: true };
     } catch (error) {
-      console.error("Logout error:", error);
       token.value = null;
       user.value = null;
       if (process.client) {

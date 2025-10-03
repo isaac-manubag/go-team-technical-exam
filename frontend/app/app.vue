@@ -1,6 +1,5 @@
 <template>
   <div>
-    <!-- Loading State -->
     <div
       v-if="isLoading"
       class="min-h-screen flex items-center justify-center bg-gray-50"
@@ -11,9 +10,8 @@
       </div>
     </div>
 
-    <!-- Login Form -->
     <LoginForm v-else-if="!isAuthenticated" />
-    <!-- Authenticated Content -->
+
     <div v-else class="h-screen flex flex-col">
       <AppHeader @toggle-sidebar="toggleSidebar" />
       <div class="flex flex-1 overflow-hidden relative">

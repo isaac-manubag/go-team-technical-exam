@@ -126,23 +126,6 @@ test('authenticated user can search tasks by statement', function () {
         ->assertJsonFragment(['statement' => 'Buy groceries']);
 });
 
-test('authenticated user can filter tasks by date', function () {
-    Task::factory()->create([
-        'user_id' => $this->user->id,
-        'task_date' => '2025-10-02',
-    ]);
-    Task::factory()->create([
-        'user_id' => $this->user->id,
-        'task_date' => '2025-10-03',
-    ]);
-
-    $response = $this->actingAs($this->user)
-        ->getJson('/api/tasks?date=2025-10-02');
-
-    $response->assertStatus(200)
-        ->assertJsonCount(1, 'data');
-});
-
 test('authenticated user can view tasks ordered by sort_order', function () {
     Task::factory()->create([
         'user_id' => $this->user->id,

@@ -35,7 +35,7 @@ const searchQuery = ref(tasksStore.searchQuery || "");
 const isSearching = ref(false);
 let searchTimeout: any = null;
 
-// Watch for external search query changes (e.g., when date is selected)
+// Watch for external search query changes
 watch(
   () => tasksStore.searchQuery,
   (newQuery) => {
@@ -46,19 +46,18 @@ watch(
 );
 
 const handleSearch = async () => {
-  // Clear existing timeout
   if (searchTimeout) {
     clearTimeout(searchTimeout);
   }
 
   const searchTerm = searchQuery.value.trim();
 
-  // If search is cleared, reset to normal mode and today's date
+  // if search is cleared, reset to normal
   if (!searchTerm) {
     tasksStore.setSearching(false, "");
     tasksStore.setLoading(true);
 
-    // Set today as the selected date
+    // set today as the selected date
     const todayStr = format(new Date(), "yyyy-MM-dd");
     tasksStore.setSelectedDate(todayStr);
 
@@ -72,13 +71,12 @@ const handleSearch = async () => {
     return;
   }
 
-  // Debounce search by 500ms
   searchTimeout = setTimeout(async () => {
     isSearching.value = true;
     tasksStore.setLoading(true);
     tasksStore.setSearching(true, searchTerm);
 
-    const result = await fetchTasks(undefined, searchTerm);
+    const result = await fetchTasks(searchTerm);
 
     if (result.success && result.data) {
       tasksStore.setTasks(result.data);

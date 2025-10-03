@@ -4,10 +4,9 @@ export const useTasks = () => {
   const { token } = useAuth();
   const API_BASE = "http://localhost/api";
 
-  const fetchTasks = async (date?: string, search?: string) => {
+  const fetchTasks = async (search?: string) => {
     try {
       const params = new URLSearchParams();
-      if (date) params.append("date", date);
       if (search) params.append("search", search);
 
       const queryString = params.toString() ? `?${params.toString()}` : "";
@@ -23,7 +22,6 @@ export const useTasks = () => {
         data: response.data as Task[],
       };
     } catch (error: any) {
-      console.error("Fetch tasks error:", error);
       return {
         success: false,
         error: error?.data?.message || "Failed to fetch tasks",
@@ -51,7 +49,6 @@ export const useTasks = () => {
         data: response.data as Task,
       };
     } catch (error: any) {
-      console.error("Create task error:", error);
       return {
         success: false,
         error: error?.data?.message || "Failed to create task",
@@ -74,7 +71,6 @@ export const useTasks = () => {
         data: response.data as Task,
       };
     } catch (error: any) {
-      console.error("Update task error:", error);
       return {
         success: false,
         error: error?.data?.message || "Failed to update task",
@@ -93,7 +89,6 @@ export const useTasks = () => {
 
       return { success: true };
     } catch (error: any) {
-      console.error("Delete task error:", error);
       return {
         success: false,
         error: error?.data?.message || "Failed to delete task",
